@@ -12,6 +12,7 @@ import (
 	"github.com/Keyrozenxz/lessonhub/internal/config"
 	"github.com/Keyrozenxz/lessonhub/internal/database"
 	httptransport "github.com/Keyrozenxz/lessonhub/internal/transport/http"
+	"github.com/Keyrozenxz/lessonhub/internal/workspace"
 )
 
 func run(logger *slog.Logger) error {
@@ -33,7 +34,11 @@ func run(logger *slog.Logger) error {
 	defer pool.Close()
 	logger.Info("connected to database", "host", cfg.DB.Host, "port", cfg.DB.Port, "name", cfg.DB.Name)
 
-	router := httptransport.NewRouter()
+	repo := workspace.NewRepository(pool)
+	service := workspace.NewService(repo)
+	handler := workspace.NewHandler(service)
+
+	router := httptransport.NewRouter(handler)
 	server := httptransport.NewServer(router, cfg.HTTP.Addr)
 
 	serverErr := make(chan error, 1)

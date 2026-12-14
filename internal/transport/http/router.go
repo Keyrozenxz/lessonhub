@@ -3,26 +3,24 @@ package http
 import (
 	"encoding/json"
 	"net/http"
+
+	"github.com/Keyrozenxz/lessonhub/internal/workspace"
 )
 
-type HealthResponse struct {
+type healthResponse struct {
 	Status string `json:"status"`
 }
 
-func NewRouter() http.Handler {
+func NewRouter(workspaceHandler *workspace.Handler) http.Handler {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /health", healthHandler)
+	workspaceHandler.RegisterRoutes(mux)
 
 	return mux
 }
 
 func healthHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
-
-	w.WriteHeader(http.StatusOK)
-
-	if err := json.NewEncoder(w).Encode(HealthResponse{Status: "ok"}); err != nil {
-		return
-	}
+	_ = json.NewEncoder(w).Encode(healthResponse{Status: "ok"})
 }
