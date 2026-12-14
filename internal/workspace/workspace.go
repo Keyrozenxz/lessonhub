@@ -6,6 +6,7 @@ import (
 )
 
 var ErrNotFound = errors.New("workspace not found")
+var ErrInvalidName = errors.New("invalid workspace name")
 
 type Workspace struct {
 	ID        int64
