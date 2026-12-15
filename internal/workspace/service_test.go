@@ -60,6 +60,7 @@ func TestCreate_ValidatesName(t *testing.T) {
 		{name: "empty", input: "", wantErr: ErrInvalidName},
 		{name: "only spaces", input: "   ", wantErr: ErrInvalidName},
 		{name: "101 characters", input: strings.Repeat("я", 101), wantErr: ErrInvalidName},
+		{name: "100 characters", input: strings.Repeat("я", 100), wantErr: nil},
 	}
 
 	for _, tt := range tests {
