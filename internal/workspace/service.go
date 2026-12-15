@@ -6,11 +6,16 @@ import (
 	"unicode/utf8"
 )
 
-type Service struct {
-	repo *Repository
+type store interface {
+	Create(ctx context.Context, name string) (Workspace, error)
+	GetByID(ctx context.Context, id int64) (Workspace, error)
 }
 
-func NewService(r *Repository) *Service {
+type Service struct {
+	repo store
+}
+
+func NewService(r store) *Service {
 	return &Service{repo: r}
 }
 
